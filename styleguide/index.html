@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Style guide · Fadli Taka</title>
+<link rel="preload" href="../assets/fonts/plus-jakarta-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<style>
+  .swatch { border: var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+  .swatch__chip { height: 72px; }
+  .swatch__body { padding: var(--s-3); font-size: var(--fs-sm); }
+  .swatch__body code { display: block; color: var(--text-3); font-size: var(--fs-xs); }
+  .sg-row { display: grid; gap: var(--s-2); grid-template-columns: 120px 1fr; align-items: baseline; padding-block: var(--s-3); border-bottom: var(--border); }
+  .sg-row > code { color: var(--text-3); font-size: var(--fs-xs); }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="../"><img class="brand__photo" src="../assets/img/photo-placeholder.svg" alt="" width="32" height="32">Fadli Taka</a>
+    <button class="btn btn--sm nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="#color">Color</a><a href="#type">Type</a><a href="#components">Components</a><a href="#data">Data</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section">
+    <div class="container">
+      <p class="label"><span class="label__num">00</span> / Style guide</p>
+      <h1>Neat from the front end<br>to the back office.</h1>
+      <p class="lead">The design system behind this portfolio and its 25 demos. Light theme only, one accent colour, thin lines, numbers up front.</p>
+      <div class="cluster" style="margin-top: var(--s-5);">
+        <a class="btn btn--primary" href="#components">See components <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn" href="../demo/_template/">Open demo template</a>
+        <span class="availability">Open for new projects</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="color">
+    <div class="container">
+      <p class="label"><span class="label__num">01</span> / Color</p>
+      <h2>Ink, paper and one blue</h2>
+      <p class="lead">Ai-iro is the only colour that asks for attention: the main button, result numbers and links. Gray #8A8F98 is for lines and decoration only, because it is too light for text.</p>
+      <div class="grid grid--4" style="margin-top: var(--s-5);">
+        <div class="swatch"><div class="swatch__chip" style="background:var(--ai)"></div><div class="swatch__body">Ai-iro accent<code>--ai #165E83</code></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--ink)"></div><div class="swatch__body">Ink<code>--ink #14161A</code></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--paper); border-bottom: var(--border)"></div><div class="swatch__body">Paper (page)<code>--paper #F7F6F3</code></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--gray)"></div><div class="swatch__body">Gray (lines only)<code>--gray #8A8F98</code></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--text-2)"></div><div class="swatch__body">Secondary text<code>--text-2 #4F545C</code></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--text-3)"></div><div class="swatch__body">Muted text, labels<code>--text-3 #686D75</code></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--ai-tint)"></div><div class="swatch__body">Accent tint<code>--ai-tint #E4EEF3</code></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--line)"></div><div class="swatch__body">Hairline<code>--line #DEDBD4</code></div></div>
+      </div>
+      <div class="cluster" style="margin-top: var(--s-5);">
+        <span class="badge badge--ok">Approved</span>
+        <span class="badge badge--warn">Waiting</span>
+        <span class="badge badge--bad">Rejected</span>
+        <span class="badge badge--info">In training</span>
+        <span class="badge">Registered</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="type">
+    <div class="container">
+      <p class="label"><span class="label__num">02</span> / Type</p>
+      <h2>Plus Jakarta Sans + JetBrains Mono</h2>
+      <div class="sg-row"><code>h1 · 600</code><span style="font-size:var(--fs-2xl);font-weight:600;line-height:1.1;letter-spacing:-.025em">2,728 registrants</span></div>
+      <div class="sg-row"><code>h2 · 600</code><span style="font-size:var(--fs-xl);font-weight:600">One click instead of one working day</span></div>
+      <div class="sg-row"><code>h3 · 600</code><span style="font-size:var(--fs-lg);font-weight:600">Registration and selection system</span></div>
+      <div class="sg-row"><code>lead</code><span class="lead" style="margin:0">Every applicant registers on their own, the data lands tidy in a dashboard, and you know where each one came from.</span></div>
+      <div class="sg-row"><code>body</code><span>Before, each selection stage lived in a different spreadsheet and WhatsApp group. Staff spent about a day building a single batch.</span></div>
+      <div class="sg-row"><code>label · mono</code><span class="label" style="margin:0"><span class="label__num">03</span> / Case study</span></div>
+      <div class="sg-row"><code>stat</code><span><span class="stat__value" data-count="362">362</span><span class="stat__label">participants already working in Japan</span></span></div>
+    </div>
+  </section>
+
+  <section class="section" id="components">
+    <div class="container">
+      <p class="label"><span class="label__num">03</span> / Components</p>
+      <h2>Buttons</h2>
+      <div class="cluster" style="margin-bottom: var(--s-7);">
+        <a class="btn btn--primary" href="#components">Try the demo <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn" href="#components">Chat on WhatsApp</a>
+        <a class="btn btn--ghost" href="#components">Read the case study <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <button class="btn btn--sm" type="button">Reset demo</button>
+      </div>
+
+      <h2>Case study cards</h2>
+      <div class="grid grid--2 reveal" style="margin-bottom: var(--s-7);">
+        <a class="card card--link case-card" href="#components">
+          <p class="label" style="margin:0"><span class="label__num">01</span> / Training institute</p>
+          <h3 class="card__title">Registration and selection, from form to job placement</h3>
+          <p class="card__meta">Each selection stage lived in a different spreadsheet. Building one batch took a full working day.</p>
+          <div class="stat"><span class="stat__value" data-count="2728">2,728</span><span class="stat__label">registrants managed in one system</span></div>
+          <p class="card__foot">PHP · MySQL · Chart.js · Apps Script</p>
+        </a>
+        <a class="card card--link case-card" href="#components">
+          <p class="label" style="margin:0"><span class="label__num">02</span> / Language exam</p>
+          <h3 class="card__title">Running a language exam from zero</h3>
+          <p class="card__meta">First Japrise organiser in Indonesia, so there was no system to copy.</p>
+          <div class="stat"><span class="stat__value">&plusmn;1 min</span><span class="stat__label">admin time per participant</span></div>
+          <p class="card__foot">PHP · MySQL · XLSX without libraries · cron</p>
+        </a>
+      </div>
+
+      <h2>Stat row</h2>
+      <div class="stat-row reveal" style="margin-bottom: var(--s-7);">
+        <div><span class="stat__value" data-count="116">116</span><span class="stat__label">exam participants</span></div>
+        <div><span class="stat__value" data-count="4">4</span><span class="stat__label">cities</span></div>
+        <div><span class="stat__value" data-count="213">213</span><span class="stat__label">automatic emails</span></div>
+        <div><span class="stat__value">Rp0</span><span class="stat__label">hosting cost</span></div>
+      </div>
+
+      <h2>Process</h2>
+      <ol class="steps" style="margin-bottom: var(--s-7);">
+        <li><h3>Brief by chat</h3><p>You fill a short form. I reply with questions in one list, not a meeting.</p></li>
+        <li><h3>Clickable demo</h3><p>You try the flow with dummy data before any real build.</p></li>
+        <li><h3>Build and test</h3><p>Every feature is checked against a written test list.</p></li>
+        <li><h3>Handover</h3><p>Video walkthrough, admin guide, and a short support window.</p></li>
+      </ol>
+
+      <h2>Table</h2>
+      <div class="table-wrap" style="margin-bottom: var(--s-7);">
+        <table class="table">
+          <thead><tr><th>Name</th><th>Source</th><th>Stage</th><th>Docs</th><th class="num">Registered</th></tr></thead>
+          <tbody id="sg-table"><tr><td colspan="5">Loading dummy data&hellip;</td></tr></tbody>
+        </table>
+      </div>
+
+      <h2>Form</h2>
+      <form class="card" style="margin-bottom: var(--s-7);" novalidate onsubmit="return false">
+        <div class="form-grid">
+          <div class="field"><label for="f-name">Full name</label><input class="input" id="f-name" placeholder="Dewi Lestari" autocomplete="off"></div>
+          <div class="field"><label for="f-wa">WhatsApp</label><input class="input" id="f-wa" placeholder="0812 0000 0000" aria-invalid="true" aria-describedby="f-wa-err"><span class="field__error" id="f-wa-err">This number is already registered.</span></div>
+          <div class="field"><label for="f-src">Where did you hear about us?</label><select class="select" id="f-src"><option>Instagram</option><option>Friend or family</option><option>Search</option></select><span class="field__hint">Pre-filled from the link's UTM tag when available.</span></div>
+        </div>
+      </form>
+
+      <h2>Callout and completeness dots</h2>
+      <div class="callout" style="margin-bottom: var(--s-4);"><p><strong>Demo &middot; dummy data.</strong> Names, NIKs and companies are fictional. Your changes stay in this browser and the Reset button brings everything back.</p></div>
+      <p class="text-2"><span class="dot dot--bad"></span> missing required data &nbsp; <span class="dot dot--warn"></span> not updated for 30+ days &nbsp; <span class="dot dot--ok"></span> complete</p>
+
+      <h2 style="margin-top: var(--s-7);">Photo frame</h2>
+      <div style="max-width: 240px;" class="photo"><img src="../assets/img/photo-placeholder.svg" alt="Portrait of Fadli Taka" width="400" height="500"></div>
+    </div>
+  </section>
+
+  <section class="section" id="data">
+    <div class="container">
+      <p class="label"><span class="label__num">04</span> / Dummy data</p>
+      <h2>One dataset for every demo</h2>
+      <p class="lead">A fictional training institute with camps, classes, teachers, Japanese partner companies and monthly tuition.</p>
+      <div class="stat-row" id="sg-counts"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container site-footer__inner"><span>&copy; 2026 Fadli Taka</span><span class="text-3">Style guide &middot; not linked from the menu</span></div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+<script>
+(async function () {
+  const stageBadge = { registered: "", screening: "badge--info", batched: "badge--info", interview: "badge--info", documents: "badge--warn", training: "badge--info", pre_departure: "badge--ok", departed: "badge--ok", withdrawn: "badge--bad" };
+  const [people, meta] = await Promise.all([
+    fetch("../data/dummy/participants.json").then((r) => r.json()),
+    fetch("../data/dummy/meta.json").then((r) => r.json())
+  ]);
+  const body = document.getElementById("sg-table");
+  body.textContent = "";
+  people.slice().sort((a, b) => b.registered_at.localeCompare(a.registered_at)).slice(0, 6).forEach((p) => {
+    const missing = Object.values(p.documents).filter((s) => s !== "approved").length;
+    const tr = document.createElement("tr");
+    const cells = [p.name, p.source.label, null, null, p.registered_at];
+    cells.forEach((v, i) => {
+      const td = document.createElement("td");
+      if (i === 2) {
+        const b = document.createElement("span");
+        b.className = "badge " + stageBadge[p.stage];
+        b.textContent = p.stage.replace("_", " ");
+        td.appendChild(b);
+      } else if (i === 3) {
+        const d = document.createElement("span");
+        d.className = "dot " + (missing > 3 ? "dot--bad" : missing ? "dot--warn" : "dot--ok");
+        td.appendChild(d);
+        td.append(" " + (8 - missing) + "/8");
+      } else {
+        td.textContent = v;
+      }
+      if (i === 4) td.className = "num";
+      tr.appendChild(td);
+    });
+    body.appendChild(tr);
+  });
+  const counts = document.getElementById("sg-counts");
+  Object.entries(meta.counts).forEach(([k, v]) => {
+    const d = document.createElement("div");
+    const val = document.createElement("span"); val.className = "stat__value"; val.textContent = v.toLocaleString("en-US");
+    const lab = document.createElement("span"); lab.className = "stat__label"; lab.textContent = k;
+    d.append(val, lab);
+    counts.appendChild(d);
+  });
+})();
+</script>
+</body>
+</html>
