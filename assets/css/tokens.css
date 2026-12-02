@@ -1,0 +1,76 @@
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/plus-jakarta-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; font-style: normal; font-display: swap; src: url("../fonts/plus-jakarta-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/plus-jakarta-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/plus-jakarta-sans-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 500; font-style: normal; font-display: swap; src: url("../fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); }
+
+:root {
+  /* Brand */
+  --ai: #165E83;
+  --ai-strong: #0F4764;
+  --ai-tint: #E4EEF3;
+  --ink: #14161A;
+  --paper: #F7F6F3;
+  --gray: #8A8F98;
+
+  /* Surfaces */
+  --bg: var(--paper);
+  --surface: #FFFFFF;
+  --surface-sunk: #EFEDE8;
+
+  /* Text (all pass WCAG AA on --bg and --surface) */
+  --text: var(--ink);
+  --text-2: #4F545C;
+  --text-3: #686D75;
+  --text-on-ai: #FFFFFF;
+
+  /* Lines (--gray is decoration only, never body text) */
+  --line: #DEDBD4;
+  --line-strong: #B8B5AE;
+  --line-ink: var(--ink);
+
+  /* Status */
+  --ok: #2E6B3F;      --ok-tint: #E5F0E7;
+  --warn: #8A5300;    --warn-tint: #F8ECD6;
+  --bad: #A4342A;     --bad-tint: #F7E3E0;
+  --info: var(--ai);  --info-tint: var(--ai-tint);
+
+  /* Type */
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-xl: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem);
+  --fs-2xl: clamp(2.125rem, 1.5rem + 2.8vw, 3.5rem);
+  --fs-stat: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  --lh-tight: 1.15;
+  --lh-snug: 1.35;
+  --lh-body: 1.65;
+
+  /* Space */
+  --s-1: 0.25rem; --s-2: 0.5rem; --s-3: 0.75rem; --s-4: 1rem;
+  --s-5: 1.5rem;  --s-6: 2rem;   --s-7: 3rem;    --s-8: 4.5rem; --s-9: 7rem;
+
+  /* Shape */
+  --radius: 2px;
+  --radius-photo: 4px;
+  --border: 1px solid var(--line);
+  --container: 1120px;
+  --container-narrow: 720px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 140ms;
+  --dur: 260ms;
+  --dur-slow: 600ms;
+
+  --focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--ai);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur: 0ms; --dur-slow: 0ms; }
+}
