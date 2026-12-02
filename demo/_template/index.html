@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Demo template · Fadli Taka</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body>
+<!--
+  Copy this folder to /demo/<slug>/ and change:
+  1. <title> and the DemoKit.init() options at the bottom
+  2. .demo-head text (what the demo proves, in one sentence)
+  3. the panels and the script
+-->
+<main class="demo-main" id="main">
+  <div class="container">
+    <header class="demo-head">
+      <p class="label"><span class="label__num">00</span> / Demo template</p>
+      <h1>Add a registrant, see where they came from</h1>
+      <p class="lead">A sample demo that shows how every demo works: load the shared dummy data, change something, keep it in your browser, reset any time.</p>
+    </header>
+
+    <div class="stat-row" id="stats" aria-live="polite"></div>
+
+    <div class="demo-split" style="margin-top: var(--s-5);">
+      <form class="demo-panel" id="add-form" novalidate>
+        <h2 style="font-size: var(--fs-md);">New registrant</h2>
+        <div class="stack">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input class="input" id="name" name="name" placeholder="Dewi Lestari" autocomplete="off" required aria-describedby="name-err">
+            <span class="field__error" id="name-err" hidden></span>
+          </div>
+          <div class="field">
+            <label for="source">Source</label>
+            <select class="select" id="source" name="source"></select>
+            <span class="field__hint">On a live site this is filled from the link's UTM tag.</span>
+          </div>
+          <button class="btn btn--primary" type="submit">Register</button>
+        </div>
+      </form>
+
+      <section class="demo-panel" aria-labelledby="latest-h">
+        <h2 id="latest-h" style="font-size: var(--fs-md);">Latest registrants</h2>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Name</th><th>Source</th><th class="num">Date</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="../../assets/js/demo-kit.js"></script>
+<script>
+(async function () {
+  DemoKit.init({
+    slug: "_template",
+    title: "Demo template",
+    limits: [
+      "No login: anyone can add data",
+      "Data stays in this browser only",
+      "Source is picked by hand instead of read from the link"
+    ]
+  });
+
+  const { fmt } = DemoKit;
+  const base = await DemoKit.data("participants");
+  let added = DemoKit.local("added", []);
+  let people = base.concat(added);
+  const labels = [...new Set(people.map((p) => p.source.label))].sort();
+
+  const select = document.getElementById("source");
+  labels.forEach((l) => select.appendChild(new Option(l, l)));
+
+  function renderStats() {
+    const total = people.length;
+    const bySource = {};
+    people.forEach((p) => { bySource[p.source.label] = (bySource[p.source.label] || 0) + 1; });
+    const top = Object.entries(bySource).sort((a, b) => b[1] - a[1])[0];
+    const stats = document.getElementById("stats");
+    stats.textContent = "";
+    [[fmt.number(total), "registrants"], [top[0], "top source"], [fmt.percent(top[1] / total), "of all registrants"]].forEach(([v, l]) => {
+      const d = document.createElement("div");
+      const a = document.createElement("span"); a.className = "stat__value"; a.textContent = v;
+      const b = document.createElement("span"); b.className = "stat__label"; b.textContent = l;
+      d.append(a, b);
+      stats.appendChild(d);
+    });
+  }
+
+  function renderRows(highlightId) {
+    const tbody = document.getElementById("rows");
+    tbody.textContent = "";
+    people.slice().sort((a, b) => b.registered_at.localeCompare(a.registered_at) || b.id.localeCompare(a.id)).slice(0, 8).forEach((p) => {
+      const tr = document.createElement("tr");
+      if (p.id === highlightId) tr.className = "is-new";
+      [p.name, p.source.label, fmt.date(p.registered_at)].forEach((v, i) => {
+        const td = document.createElement("td");
+        td.textContent = v;
+        if (i === 2) td.className = "num";
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+  }
+
+  document.getElementById("add-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const input = document.getElementById("name");
+    const err = document.getElementById("name-err");
+    const name = input.value.trim();
+    if (name.length < 3) {
+      err.textContent = "Enter a name with at least 3 letters.";
+      err.hidden = false;
+      input.setAttribute("aria-invalid", "true");
+      input.focus();
+      return;
+    }
+    err.hidden = true;
+    input.removeAttribute("aria-invalid");
+    const id = "P-NEW-" + Date.now();
+    added = added.concat([{ id, name, registered_at: new Date().toISOString().slice(0, 10), source: { label: select.value } }]);
+    DemoKit.save("added", added);
+    people = base.concat(added);
+    renderStats();
+    renderRows(id);
+    input.value = "";
+    DemoKit.toast("Registered. Reset demo to undo.");
+  });
+
+  document.getElementById("name").addEventListener("input", (e) => {
+    document.getElementById("name-err").hidden = true;
+    e.target.removeAttribute("aria-invalid");
+  });
+
+  renderStats();
+  renderRows();
+})();
+</script>
+</body>
+</html>
